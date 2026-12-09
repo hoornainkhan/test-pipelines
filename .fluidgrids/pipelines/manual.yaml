@@ -1,0 +1,3 @@
+name: Manual
+on: {workflow_dispatch: {inputs: {target: {description: Target, type: choice, options: [dev, prod], default: dev}, note: {type: string, default: hello}, verbose: {type: boolean, default: false}}}}
+jobs: {show: {runs-on: [fluidgrids-hosted, linux], steps: [{name: Show inputs, run: "echo target=${{ inputs.target }} note=${{ inputs.note }} verbose=${{ inputs.verbose }}"}]}}
