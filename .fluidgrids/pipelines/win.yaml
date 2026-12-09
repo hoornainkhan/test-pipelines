@@ -1,0 +1,3 @@
+name: WinHosted
+on: {workflow_dispatch: {}, push: {branches: [main]}}
+jobs: {win: {runs-on: [fluidgrids-hosted, windows, x64], steps: [{run: "echo hello-win"}]}}
