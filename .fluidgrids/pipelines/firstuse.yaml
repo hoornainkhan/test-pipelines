@@ -1,0 +1,3 @@
+name: FirstUse
+on: {workflow_dispatch: {}, push: {branches: [main]}}
+jobs: {newenv: {runs-on: [fluidgrids-hosted, linux], environment: e2e-new, steps: [{run: "echo in e2e-new"}]}}
