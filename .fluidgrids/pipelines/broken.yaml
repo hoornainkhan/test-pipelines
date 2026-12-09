@@ -1,0 +1,3 @@
+name: Broken
+on: {push: {branches: [main]}}
+jobs: {a: {runs-on: [fluidgrids-hosted, linux], steps: [{run: "echo hi"}], needs: nonexistent}}
