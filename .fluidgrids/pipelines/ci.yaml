@@ -1,0 +1,3 @@
+name: CI
+on: {push: {branches: [main]}, pull_request: {}}
+jobs: {test: {runs-on: [fluidgrids-hosted, linux], timeout-minutes: 15, steps: [{uses: "actions/checkout@v4"}, {name: Say hello, run: "echo Hello from FluidGrids; uname -a"}]}}
