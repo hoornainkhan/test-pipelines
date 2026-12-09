@@ -1,4 +1,0 @@
-name: Extras
-on: {push: {branches: [main]}, workflow_dispatch: {}, schedule: [{cron: "*/5 * * * *"}]}
-concurrency: {group: extras, cancel-in-progress: false}
-jobs: {vars: {runs-on: [fluidgrids-hosted, linux], environment: e2e-open, env: {T: "${{ secrets.TOKEN }}"}, steps: [{name: Show, run: "echo var=${{ vars.GREETING }} direct=${{ secrets.TOKEN }} env=$T; sleep 60"}]}, newenv: {runs-on: [fluidgrids-hosted, linux], environment: e2e-new, steps: [{run: "echo in e2e-new"}]}, mac: {runs-on: [fluidgrids-hosted, macos], steps: [{run: "uname -a"}]}, win: {runs-on: [fluidgrids-hosted, windows], steps: [{run: "echo hello-win"}]}}
