@@ -1,0 +1,3 @@
+name: FailTest
+on: {push: {branches: [main]}}
+jobs: {boom: {runs-on: [fluidgrids-hosted, linux], steps: [{name: Fail on purpose, run: "echo about to fail; exit 3"}, {name: After fail, run: "echo should be skipped"}]}, cleanup: {needs: boom, if: "always()", runs-on: [fluidgrids-hosted, linux], steps: [{name: Cleanup, run: "echo cleanup ran"}]}}
