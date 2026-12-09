@@ -1,0 +1,4 @@
+name: Deploy
+on: {workflow_dispatch: {}}
+concurrency: {group: deploy-prod, cancel-in-progress: false}
+jobs: {build: {runs-on: [fluidgrids-hosted, linux], steps: [{run: "echo building"}]}, ship: {needs: build, runs-on: [fluidgrids-hosted, linux], environment: {name: e2e-prod, url: "https://example.com/e2e"}, steps: [{name: Deploy, run: "echo deploying to e2e-prod sha=${{ github.sha }}"}]}}
