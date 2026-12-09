@@ -1,0 +1,3 @@
+name: SelfHosted
+on: {workflow_dispatch: {}, push: {branches: [main]}}
+jobs: {sh: {runs-on: [self-hosted, linux, x64], steps: [{uses: "actions/checkout@v4"}, {name: Where am I, run: "echo host=$(hostname); uname -a; ls; echo PWD=$PWD"}]}}
